@@ -4,25 +4,25 @@ trigger: always_on
 
 # Session 1 Common Rules
 
-이 워크스페이스는 Gemma 4 Python 핸즈온 실습용입니다.
+This workspace is for the Gemma 4 Python hands-on lab.
 
-항상 다음 규칙을 지키세요.
+Always follow these rules:
 
-- 모든 생성 파일은 `hands-on/session-1/work/` 아래에 둡니다.
-- Python 3.10 이상 기준으로 작성합니다.
-- `uv` 프로젝트 방식으로 작성합니다.
-- Python 파일에 PEP 723 inline script metadata를 넣지 않습니다.
-- 일반 Python 스크립트 실행 명령은 `uv run python <file>` 형식을 사용합니다.
-- ADK agent 실행 명령은 `uv run adk run <agent_package>` 형식을 사용합니다.
-- 로컬 서버 설정은 `.env` 파일에서 `python-dotenv`로 읽습니다.
-- 실제 비밀 값이 들어간 `.env` 파일을 만들거나 출력하지 않습니다.
-- 공유 가능한 예시는 `.env.example`에만 작성합니다.
-- Ollama 서버 API 호출은 `httpx`를 사용합니다.
-- ADK agent는 `google-adk`를 사용하고 모듈 최상위에 `root_agent`를 정의합니다.
-- ADK로 Ollama를 호출할 때는 `BaseLlm` 기반의 작은 custom adapter를 만들고 `httpx`로 Ollama `/api/chat`을 직접 호출합니다.
-- ADK Ollama agent에서는 `OLLAMA_API_BASE`를 우선 사용하고, 없으면 `OLLAMA_HOST` 또는 `http://localhost:11434`를 사용합니다.
-- ADK Ollama agent에는 외부 모델 라우팅 라이브러리나 별도 모델 래퍼를 추가하지 않습니다.
-- 코드는 초보자가 읽을 수 있게 짧고 명확하게 작성합니다.
-- 오류 메시지는 한국어로 작성합니다.
-- 생성 후 가능한 경우 `py_compile`과, 일반 Python 스크립트라면 `--help` 실행으로 확인합니다.
-- 명시적인 요청 전에는 긴 Ollama 생성 호출을 실행하지 않습니다.
+- All generated files go under `hands-on/session-1/work/`.
+- Write for Python 3.10+.
+- Use the `uv` project approach.
+- Do not put PEP 723 inline script metadata in Python files.
+- Use `uv run python <file>` format for regular Python script execution.
+- Use `uv run adk run <agent_package>` format for ADK agent execution.
+- Load local server settings from `.env` file using `python-dotenv`.
+- Do not create or print `.env` files containing actual secret values.
+- Write shareable examples only in `.env.example`.
+- Use `httpx` for Ollama server API calls.
+- ADK agents use `google-adk` and define `root_agent` at module top level.
+- When calling Ollama via ADK, create a small `BaseLlm`-based custom adapter that calls Ollama `/api/chat` directly with `httpx`.
+- In ADK Ollama agents, prefer `OLLAMA_API_BASE`, fall back to `OLLAMA_HOST` or `http://localhost:11434`.
+- Do not add external model routing libraries or separate model wrappers to ADK Ollama agents.
+- Write code that is short, clear, and readable by beginners.
+- Write error messages in English.
+- After generation, verify with `py_compile` and `--help` execution for regular Python scripts when possible.
+- Do not run long Ollama generation calls without explicit request.

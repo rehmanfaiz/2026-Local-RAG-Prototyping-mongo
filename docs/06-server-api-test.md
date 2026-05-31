@@ -1,16 +1,16 @@
-# Ollama 서버 및 API 테스트
+# Ollama Server and API Testing
 
-[메인 안내로 돌아가기](../README.md)
+[Back to main guide](../README.md)
 
-## Ollama 서버 확인
+## Ollama Server Check
 
-Ollama 앱을 켜면 서버는 보통 자동으로 실행됩니다. 기본 주소는 다음입니다.
+When you launch the Ollama app, the server usually starts automatically. The default address is:
 
 ```text
 http://localhost:11434
 ```
 
-연결이 안 되면 Ollama 앱을 실행하거나 별도 터미널에서 다음 명령을 실행하세요.
+If connection fails, launch the Ollama app or run the following command in a separate terminal:
 
 macOS:
 
@@ -24,9 +24,9 @@ Windows PowerShell:
 ollama serve
 ```
 
-이미 서버가 실행 중이면 포트가 사용 중이라는 메시지가 나올 수 있습니다. 이 경우는 보통 문제가 아닙니다.
+If the server is already running, you may see a "port in use" message. This is usually not a problem.
 
-## 1. 로컬 모델 목록 확인
+## 1. Check Local Model List
 
 macOS:
 
@@ -40,11 +40,11 @@ Windows PowerShell:
 Invoke-RestMethod http://localhost:11434/api/tags
 ```
 
-다운로드한 기본 모델 `gemma4:e4b`가 보이면 모델 준비가 끝난 상태입니다. 8GB 메모리 장비는 `gemma4:e2b`가 보여도 됩니다.
+If you see the default model `gemma4:e4b`, model preparation is complete. For 8GB memory devices, seeing `gemma4:e2b` is also fine.
 
-`gemma4:latest`만 보이고 `gemma4:e4b`가 보이지 않으면 Ollama API의 모델명 검사가 실패할 수 있습니다. 행사 준비에서는 `ollama pull gemma4:e4b`를 한 번 더 실행해 명시 태그를 맞추세요. 바로 진행해야 하면 아래 API 예시의 `"model"` 값을 `gemma4:latest`로 바꿔 실행합니다.
+If only `gemma4:latest` appears and `gemma4:e4b` is not listed, the Ollama API's model name check may fail. For event preparation, run `ollama pull gemma4:e4b` once more to match the explicit tag. If you need to proceed immediately, change the `"model"` value in the API examples below to `gemma4:latest`.
 
-## 2. Ollama Chat API 테스트
+## 2. Ollama Chat API Test
 
 macOS:
 
@@ -56,7 +56,7 @@ curl http://localhost:11434/api/chat \
     "messages": [
       {
         "role": "user",
-        "content": "Bwai Mongo 행사 준비 테스트입니다. 한 문장으로 답해 주세요."
+        "content": "This is a setup test. Please respond in one sentence."
       }
     ],
     "stream": false
@@ -71,7 +71,7 @@ $body = @{
   messages = @(
     @{
       role = "user"
-      content = "Bwai Mongo 행사 준비 테스트입니다. 한 문장으로 답해 주세요."
+      content = "This is a setup test. Please respond in one sentence."
     }
   )
   stream = $false
@@ -84,9 +84,9 @@ Invoke-RestMethod `
   -Body $body
 ```
 
-## 3. OpenAI 호환 API 테스트
+## 3. OpenAI-Compatible API Test
 
-일부 도구는 OpenAI 스타일 API 주소를 요구합니다. 이 경우 base URL은 다음처럼 씁니다.
+Some tools require an OpenAI-style API address. In that case, the base URL is:
 
 ```text
 http://localhost:11434/v1
@@ -130,8 +130,8 @@ Invoke-RestMethod `
   -Body $body
 ```
 
-도구 설정에서 API 키를 요구하면 임의 값으로 `ollama`를 넣어도 되는 경우가 많습니다. Ollama의 로컬 OpenAI 호환 API에서는 보통 이 값이 실제 인증에 쓰이지 않습니다.
+If a tool requires an API key, you can often use an arbitrary value like `ollama`. Ollama's local OpenAI-compatible API typically does not use this value for actual authentication.
 
-## 다음 단계
+## Next Steps
 
-API 테스트까지 성공했다면 코드 편집기나 에이전트 도구가 필요한 경우 [Google Antigravity 2.0 및 CLI 준비 가이드](./07-google-antigravity.md)를 확인하고, 그다음 [최종 체크리스트와 문제 해결](./10-checklist-troubleshooting.md)로 넘어가세요.
+If the API test succeeded, check [Google Antigravity 2.0 and CLI Preparation Guide](./07-google-antigravity.md) if you need a code editor or agent tool, then proceed to [Final Checklist and Troubleshooting](./10-checklist-troubleshooting.md).

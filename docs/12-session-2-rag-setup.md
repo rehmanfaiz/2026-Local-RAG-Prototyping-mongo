@@ -1,25 +1,25 @@
-# Session 2 로컬 RAG 사전 준비 가이드
+# Session 2 Local RAG Prerequisites Guide
 
-[메인 안내로 돌아가기](../README.md)
+[Back to main guide](../README.md)
 
-Session 2는 Session 1 준비가 끝난 상태를 전제로 합니다. 추가로 MongoDB Local Atlas, Python 패키지, 로컬 임베딩 모델, Jupyter 노트북 실행 환경을 행사 전에 준비해 주세요.
+Session 2 assumes Session 1 preparation is complete. In addition, please prepare MongoDB Local Atlas, Python packages, local embedding model, and Jupyter notebook environment before the event.
 
-## 준비 요약
+## Summary
 
-현장 실습에서 기다리지 않으려면 아래 항목을 미리 끝내는 것을 권장합니다.
+To avoid waiting during the on-site lab, we recommend completing the following items in advance:
 
-1. Docker Desktop 설치 및 실행 확인
-2. Atlas CLI 설치
-3. Local Atlas 인스턴스 1회 생성으로 Docker 이미지 다운로드 완료
-4. Session 2 Python 패키지 설치 완료 (`uv sync`)
-5. `voyageai/voyage-4-nano` 임베딩 모델 사전 다운로드 완료
-6. Jupyter 노트북을 실행할 수 있는 편집기와 Jupyter 확장 프로그램 준비
+1. Docker Desktop installation and verification
+2. Atlas CLI installation
+3. Local Atlas instance creation (downloads Docker image on first run)
+4. Session 2 Python package installation (`uv sync`)
+5. `voyageai/voyage-4-nano` embedding model pre-download
+6. Editor with Jupyter notebook support and Jupyter extension
 
-MongoDB 문서 실습 데이터(`hands-on/session-2/data/mongodb_docs.json`)는 저장소에 포함되어 있으므로 별도로 다운로드하지 않아도 됩니다. 외부 API 키도 필요하지 않습니다.
+The MongoDB document lab dataset (`hands-on/session-2/data/mongodb_docs.json`) is included in the repository — no separate download needed. No external API keys are required.
 
-## 1. Session 1 기반 환경 확인
+## 1. Session 1 Base Environment Check
 
-Session 2에서도 Ollama Gemma 4, Python, `uv`를 사용합니다.
+Session 2 also uses Ollama Gemma 4, Python, and `uv`.
 
 ```bash
 python --version
@@ -27,34 +27,34 @@ uv --version
 ollama list
 ```
 
-`ollama list`에 행사에서 사용할 Gemma 4 모델 태그가 보여야 합니다. 기본값은 `gemma4:e4b`입니다.
+`ollama list` should show the Gemma 4 model tag to be used at the event. The default is `gemma4:e4b`.
 
 ```bash
 ollama pull gemma4:e4b
 ```
 
-Gemma 4 모델은 수 GB이므로 행사장에서 새로 다운로드하지 않는 것을 권장합니다. 8GB 메모리 장비는 `gemma4:e2b`를 대체 모델로 준비하세요.
+Gemma 4 models are several GB, so we recommend not downloading them at the venue. 8GB memory devices should prepare `gemma4:e2b` as an alternative.
 
-## 2. Docker 설치
+## 2. Docker Installation
 
-MongoDB Local Atlas는 Docker 컨테이너로 실행됩니다.
+MongoDB Local Atlas runs as a Docker container.
 
 ```bash
 docker --version
 docker ps
 ```
 
-설치되어 있지 않으면 Docker 공식 설치 문서를 확인하세요.
+If not installed, see the Docker official installation documentation:
 
 ```text
 https://docs.docker.com/get-docker/
 ```
 
-Docker Desktop을 설치한 경우 앱을 실행하여 데몬이 활성화 상태인지 확인하세요. `docker ps`를 입력했을 때 에러 없이 목록이 출력되어야 합니다.
+If Docker Desktop is installed, launch the app to verify the daemon is active. `docker ps` should output a list without errors.
 
-## 3. Atlas CLI 설치 및 Local Atlas 초기 구동
+## 3. Atlas CLI Installation and Local Atlas Initial Setup
 
-Atlas CLI를 설치하고 Local Atlas 인스턴스를 한 번 생성해 두세요. 첫 실행 시 Docker 이미지를 다운로드하기 때문에 행사 전에 완료해 두어야 현장에서 기다림 없이 시작할 수 있습니다.
+Install Atlas CLI and create a Local Atlas instance once. The first run includes Docker image download, so completing it before the event means no waiting on-site.
 
 macOS Homebrew:
 
@@ -63,85 +63,85 @@ brew install mongodb-atlas-cli
 atlas --version
 ```
 
-Windows 및 다른 설치 방법은 MongoDB Atlas CLI 공식 문서를 따릅니다.
+For Windows and other installation methods, see the MongoDB Atlas CLI official documentation:
 
 ```text
 https://www.mongodb.com/docs/atlas/cli/current/
 ```
 
-처음 실행 시 Docker 이미지 다운로드를 포함하여 3~5분 정도 걸릴 수 있습니다.
+First run takes about 3–5 minutes including Docker image download:
 
 ```bash
 atlas local setup local-rag
 ```
 
-실행 중 나타나는 질문:
+Questions during setup:
 
-- **setup 방식**: `With default settings` 선택
-- **연결 방식**: `Skip` 선택 (`.env`를 통해 수동으로 연결 예정)
+- **Setup method**: Select `With default settings`
+- **Connection method**: Select `Skip` (will connect manually via `.env`)
 
-생성 후 상태와 연결 정보를 확인합니다.
+After creation, check status and connection info:
 
 ```bash
 atlas local list
 atlas local connect local-rag --connectWith connectionString
 ```
 
-이미 생성한 인스턴스가 있으면 `atlas local setup`은 건너뜁니다. 현장에서는 `atlas local start local-rag`로 재기동합니다.
+If you already have a created instance, skip `atlas local setup`. On-site, restart with `atlas local start local-rag`.
 
-## 4. Python 패키지 미리 설치
+## 4. Pre-install Python Packages
 
-현장 네트워크 상황이 불안정할 수 있으므로, Session 2 패키지를 미리 설치해 두는 것을 권장합니다.
-
-```bash
-cd hands-on/session-2/work
-uv sync
-```
-
-`uv sync`는 `pyproject.toml`을 읽어 `.venv`를 만들고 필요한 패키지를 모두 설치합니다.
-
-## 5. 임베딩 모델 미리 다운로드
-
-Session 2에서 문서와 질문을 벡터로 바꾸려면 로컬 임베딩 모델인 `voyageai/voyage-4-nano`가 필요합니다. 노트북의 임베딩 단계에서 `sentence-transformers`가 HuggingFace에서 자동으로 다운로드하지만, 최초 1회 다운로드가 필요하므로 행사 전에 미리 받아두세요.
-
-먼저 Session 2 패키지를 설치합니다.
+Since venue network may be unstable, we recommend pre-installing Session 2 packages:
 
 ```bash
 cd hands-on/session-2/work
 uv sync
 ```
 
-그다음 임베딩 모델을 로컬 HuggingFace 캐시에 다운로드합니다.
+`uv sync` reads `pyproject.toml`, creates `.venv`, and installs all required packages.
+
+## 5. Pre-download Embedding Model
+
+Session 2 needs the local embedding model `voyageai/voyage-4-nano` to convert documents and queries to vectors. The notebook's embedding step will auto-download from HuggingFace via `sentence-transformers`, but since the first-time download is required, please cache it before the event.
+
+First install Session 2 packages:
+
+```bash
+cd hands-on/session-2/work
+uv sync
+```
+
+Then download the embedding model to local HuggingFace cache:
 
 ```bash
 cd hands-on/session-2/work
 uv run python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('voyageai/voyage-4-nano', trust_remote_code=True); print('voyage-4-nano cached')"
 ```
 
-처음 실행 시 모델 파일 다운로드로 1~2분 정도 걸릴 수 있습니다. `voyage-4-nano cached`가 출력되면 사전 다운로드가 끝난 상태입니다. 이후에는 로컬 HuggingFace 캐시에서 불러옵니다.
+First run may take 1–2 minutes for model file download. When `voyage-4-nano cached` is printed, pre-download is complete. It will load from local HuggingFace cache afterward.
 
-## 6. 노트북 편집 환경 준비
+## 6. Notebook Editor Environment
 
-Session 2 실습은 `hands-on/session-2/work/rag_pipeline.ipynb`에서 진행합니다. Antigravity IDE 또는 VS Code처럼 Jupyter 노트북을 열고 실행할 수 있는 편집기를 준비하세요.
+Session 2 lab uses `hands-on/session-2/work/rag_pipeline.ipynb`. Prepare an editor like Antigravity IDE or VS Code that can open and run Jupyter notebooks.
 
-필수/권장 확장 프로그램:
+Required/recommended extensions:
 
-- **Jupyter** (`ms-toolsai.jupyter`) [필수]: 노트북 실행과 커널 선택에 필요합니다.
-- **MongoDB for VS Code** (`mongodb.mongodb-vscode`) [추천]: Local Atlas에 적재된 컬렉션과 문서를 편집기 안에서 확인할 수 있습니다.
-- **Markdown Preview Mermaid Support** (`bierner.markdown-mermaid`) [선택]: README의 Mermaid 아키텍처 다이어그램을 그래픽으로 확인할 때 사용합니다.
+- **Jupyter** (`ms-toolsai.jupyter`) [Required]: Needed for notebook execution and kernel selection.
+- **MongoDB for VS Code** (`mongodb.mongodb-vscode`) [Recommended]: View collections and documents loaded in Local Atlas directly in the editor.
+- **Markdown Preview Mermaid Support** (`bierner.markdown-mermaid`) [Optional]: For graphically viewing the Mermaid architecture diagrams in the README.
 
-`uv sync`를 완료한 뒤 노트북에서 커널을 선택할 때 `hands-on/session-2/work/.venv` 환경을 선택하세요. 자동으로 보이지 않으면 편집기를 한 번 재시작하거나 `Python: Select Interpreter`에서 `.venv`의 Python 경로를 직접 지정합니다.
+After `uv sync`, select the `hands-on/session-2/work/.venv` environment when choosing a kernel in the notebook. If it doesn't appear automatically, restart the editor or manually specify the `.venv` Python path in `Python: Select Interpreter`.
 
-## 자주 생기는 문제
+## Common Issues
 
-### Docker가 실행되지 않습니다
+### Docker won't start
 
-Docker Desktop 앱을 실행하세요. `docker ps`를 입력했을 때 에러 없이 컨테이너 목록이 출력되어야 합니다. 에러가 계속되면 Docker Desktop을 재시작하거나 재설치를 시도하세요.
+Launch the Docker Desktop app. `docker ps` should output a container list without errors. If errors persist, restart or reinstall Docker Desktop.
 
-### `atlas local setup`이 실패합니다
+### `atlas local setup` fails
 
-Atlas CLI가 Docker 데몬과 통신할 수 없는 경우 발생합니다. Docker Desktop이 실행 중인지 먼저 확인하세요.
+This occurs when Atlas CLI cannot communicate with the Docker daemon. First check that Docker Desktop is running.
 
-### `voyageai/voyage-4-nano` 다운로드가 실패합니다
+### `voyageai/voyage-4-nano` download fails
 
-네트워크 연결 또는 HuggingFace 접속 정책을 확인하세요. 회사/학교 네트워크에서 HuggingFace 다운로드가 차단될 수 있으므로, 가능하면 행사 전에 다른 네트워크에서 위 모델 캐시 명령을 한 번 실행해 두세요.
+Check network connection or HuggingFace access policies. Corporate/school networks may block HuggingFace downloads, so run the model cache command on a different network before the event if possible.

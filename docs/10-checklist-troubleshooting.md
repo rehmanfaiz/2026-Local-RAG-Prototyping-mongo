@@ -1,71 +1,71 @@
-# 최종 체크리스트와 문제 해결
+# Final Checklist and Troubleshooting
 
-[메인 안내로 돌아가기](../README.md)
+[Back to main guide](../README.md)
 
-## 행사 전 최종 체크리스트
+## Pre-event Final Checklist
 
 ### Windows
 
-- PowerShell에서 `uv --version` 성공
-- `uv run python --version` 성공
-- PowerShell에서 `ollama --version` 성공
-- `ollama pull gemma4:e4b` 완료
-- `ollama run gemma4:e4b`로 1회 답변 생성 성공
-- 8GB 메모리 장비는 `gemma4:e2b`로 준비
-- `Invoke-RestMethod http://localhost:11434/api/tags` 성공
-- 가능하면 전원 어댑터 지참하기
+- `uv --version` succeeds in PowerShell
+- `uv run python --version` succeeds
+- `ollama --version` succeeds in PowerShell
+- `ollama pull gemma4:e4b` completed
+- Successfully generated one response with `ollama run gemma4:e4b`
+- 8GB memory devices: prepared with `gemma4:e2b`
+- `Invoke-RestMethod http://localhost:11434/api/tags` succeeds
+- Bring power adapter if possible
 
 ### Apple Silicon Mac
 
-- `uname -m` 결과가 `arm64`
-- `uv --version` 성공
-- `uv run python --version` 성공
-- `ollama --version` 성공
-- `ollama pull gemma4:e4b` 완료
-- `ollama run gemma4:e4b`로 1회 답변 생성 성공
-- 8GB 메모리 장비는 `gemma4:e2b`로 준비
-- `curl http://localhost:11434/api/tags` 성공
-- 가능하면 전원 어댑터 지참하기
+- `uname -m` result is `arm64`
+- `uv --version` succeeds
+- `uv run python --version` succeeds
+- `ollama --version` succeeds
+- `ollama pull gemma4:e4b` completed
+- Successfully generated one response with `ollama run gemma4:e4b`
+- 8GB memory devices: prepared with `gemma4:e2b`
+- `curl http://localhost:11434/api/tags` succeeds
+- Bring power adapter if possible
 
 ### Intel Mac
 
-- `uname -m` 결과가 `x86_64`
-- macOS 14 이상 확인
-- `uv --version` 성공
-- `uv run python --version` 성공
-- `ollama --version` 성공
-- 16GB 이상이면 `ollama pull gemma4:e4b` 완료
-- 16GB 이상이면 `ollama run gemma4:e4b`로 1회 답변 생성 성공
-- 8GB 메모리 장비는 `gemma4:e2b`로 준비
-- `curl http://localhost:11434/api/tags` 성공
-- 큰 모델을 무리하게 받지 않기
+- `uname -m` result is `x86_64`
+- macOS 14 or later confirmed
+- `uv --version` succeeds
+- `uv run python --version` succeeds
+- `ollama --version` succeeds
+- If 16GB+: `ollama pull gemma4:e4b` completed
+- If 16GB+: successfully generated one response with `ollama run gemma4:e4b`
+- 8GB memory devices: prepared with `gemma4:e2b`
+- `curl http://localhost:11434/api/tags` succeeds
+- Don't force large model downloads
 
-### Google Antigravity를 사용할 경우
+### If using Google Antigravity
 
-- Antigravity 2.0 또는 IDE를 사용할 경우 앱 실행 성공
-- 사용 가능한 Google 계정 로그인 성공
-- 첫 실행 설정 완료
-- Antigravity 2.0을 사용할 경우 Project에 행사 자료 폴더 추가
-- Antigravity IDE 또는 기존 편집기를 사용할 경우 행사 자료 폴더 열기 성공
-- Antigravity CLI를 사용할 경우 `agy --version` 성공
-- Antigravity CLI에서 `?`, `/usage`, `/permissions`, `/skills`, `/mcp`, `/tasks` 입력 성공
-- `.agents/rules`, `.agents/workflows`, `.agents/skills` 확인
-- Python 핸즈온을 진행할 경우 `hands-on/session-1/work`에서 `uv sync` 성공
-- Antigravity 2.0 또는 IDE에서 Python 핸즈온을 진행할 경우 `/session-1-01-ollama-server-api`, `/session-1-02-adk-ollama` workflow 확인
-- Antigravity CLI에서 Python 핸즈온을 진행할 경우 `.agents/workflows/*.md` 파일 참조 프롬프트 확인
+- If using Antigravity 2.0 or IDE: app launch succeeds
+- Successfully logged in with a usable Google account
+- First-run setup completed
+- If using Antigravity 2.0: added event materials folder to Project
+- If using Antigravity IDE or existing editor: successfully opened event materials folder
+- If using Antigravity CLI: `agy --version` succeeds
+- In Antigravity CLI: `?`, `/usage`, `/permissions`, `/skills`, `/mcp`, `/tasks` input succeeds
+- `.agents/rules`, `.agents/workflows`, `.agents/skills` confirmed
+- If doing Python hands-on: `uv sync` succeeds in `hands-on/session-1/work`
+- If doing Python hands-on in Antigravity 2.0 or IDE: `/session-1-01-ollama-server-api`, `/session-1-02-adk-ollama` workflow confirmed
+- If doing Python hands-on in Antigravity CLI: `.agents/workflows/*.md` file reference prompt confirmed
 
-### Session 2 로컬 RAG를 진행할 경우
+### If doing Session 2 Local RAG
 
-- Docker Desktop 실행 후 `docker ps` 성공
-- `atlas --version` 성공
-- `atlas local setup local-rag` 또는 기존 Local Atlas 인스턴스 생성 완료
-- `atlas local connect local-rag --connectWith connectionString`으로 연결 문자열 확인
-- `hands-on/session-2/work`에서 `uv sync` 성공
-- `voyageai/voyage-4-nano` 임베딩 모델 사전 다운로드 성공
-- `rag_pipeline.ipynb`를 열 수 있는 Jupyter 노트북 환경 준비
-- 편집기에서 `hands-on/session-2/work/.venv` 커널 선택 가능
+- `docker ps` succeeds after Docker Desktop launch
+- `atlas --version` succeeds
+- `atlas local setup local-rag` or existing Local Atlas instance creation completed
+- Connection string confirmed with `atlas local connect local-rag --connectWith connectionString`
+- `uv sync` succeeds in `hands-on/session-2/work`
+- `voyageai/voyage-4-nano` embedding model pre-download succeeded
+- Jupyter notebook environment ready to open `rag_pipeline.ipynb`
+- Editor can select `hands-on/session-2/work/.venv` kernel
 
-## 빠른 준비 명령 모음
+## Quick Setup Commands
 
 Windows PowerShell:
 
@@ -95,16 +95,16 @@ ollama run gemma4:e4b
 curl http://localhost:11434/api/tags
 ```
 
-8GB 메모리 장비일 경우:
+8GB memory devices:
 
 ```bash
 ollama pull gemma4:e2b
 ollama run gemma4:e2b
 ```
 
-Windows PowerShell에서도 위 두 줄을 그대로 실행하면 됩니다.
+The same two lines work in Windows PowerShell.
 
-Session 2 로컬 RAG를 진행할 경우:
+If doing Session 2 Local RAG:
 
 ```bash
 docker --version
@@ -117,14 +117,14 @@ uv sync
 uv run python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('voyageai/voyage-4-nano', trust_remote_code=True); print('voyage-4-nano cached')"
 ```
 
-Antigravity CLI를 사용할 경우:
+If using Antigravity CLI:
 
 ```bash
 agy --version
 agy
 ```
 
-`agy` 실행 후 CLI 입력창에서 확인:
+After running `agy`, check in the CLI prompt:
 
 ```text
 ?
@@ -135,39 +135,39 @@ agy
 /tasks
 ```
 
-## 자주 생기는 문제
+## Common Issues
 
-### `ollama` 명령을 찾을 수 없다고 나옵니다
+### `ollama` command not found
 
-- 터미널이나 PowerShell 창을 새로 열어 다시 실행하세요.
-- macOS에서는 Ollama 앱을 한 번 실행하고 CLI 경로 연결 요청을 허용했는지 확인해 주세요.
-- 그래도 안 되면 공식 설치 프로그램을 다시 실행하세요.
+- Open a new terminal or PowerShell window and try again.
+- On macOS, check that you ran the Ollama app once and allowed the CLI path linking.
+- If it still doesn't work, run the official installer again.
 
-### `uv` 명령을 찾을 수 없다고 나옵니다
+### `uv` command not found
 
-- PowerShell이나 터미널 창을 새로 열어 다시 실행하세요.
-- macOS에서는 `exec $SHELL -l`을 실행한 뒤 다시 확인하세요.
-- 설치가 안 되어 있으면 [Python + uv 설치 가이드](./09-python-uv-setup.md)를 따라 설치하세요.
+- Open a new PowerShell or terminal window and try again.
+- On macOS, run `exec $SHELL -l` then check again.
+- If not installed, follow the [Python + uv Installation Guide](./09-python-uv-setup.md).
 
-### `uv run python --version`이 실패합니다
+### `uv run python --version` fails
 
-Python 버전 준비가 안 된 상태일 수 있습니다. [Python + uv 설치 가이드](./09-python-uv-setup.md)의 Python 설치 확인 절차를 따라 주세요.
+Python version may not be prepared. Follow the Python installation verification procedure in the [Python + uv Installation Guide](./09-python-uv-setup.md).
 
-### 모델 다운로드가 너무 오래 걸립니다
+### Model download takes too long
 
-- 정상일 수 있습니다. 모델 파일은 수 GB 이상입니다.
-- 행사장 네트워크에서 처음 다운로드하지 마세요.
-- 기본 모델인 `gemma4:e4b`를 먼저 받으세요. 8GB 메모리 장비만 `gemma4:e2b`로 낮추세요.
+- This may be normal. Model files are several GB or more.
+- Do not download for the first time at the event venue.
+- Download the default model `gemma4:e4b` first. Only use `gemma4:e2b` on 8GB memory devices.
 
-### 실행 중 컴퓨터가 너무 느려집니다
+### Computer becomes very slow during execution
 
-- 8GB 메모리 장비라면 `gemma4:e4b` 대신 `gemma4:e2b`를 사용하세요.
-- 브라우저 탭, 영상 회의 앱, 무거운 개발 도구를 닫으세요.
-- 8GB 장비와 Intel Mac에서는 느릴 수 있습니다.
+- On 8GB memory devices, use `gemma4:e2b` instead of `gemma4:e4b`.
+- Close browser tabs, video conferencing apps, and heavy development tools.
+- 8GB devices and Intel Macs may be slow.
 
-### API가 연결되지 않습니다
+### API won't connect
 
-먼저 서버가 떠 있는지 확인합니다.
+First check if the server is running:
 
 macOS:
 
@@ -181,53 +181,53 @@ Windows PowerShell:
 Invoke-RestMethod http://localhost:11434/api/tags
 ```
 
-실패하면 Ollama 앱을 실행하거나 `ollama serve`를 별도 터미널에서 실행하세요.
+If it fails, launch the Ollama app or run `ollama serve` in a separate terminal.
 
-### Docker가 실행되지 않습니다
+### Docker won't start
 
-- Docker Desktop 앱이 켜져 있는지 확인하세요.
-- `docker ps`가 실패하면 Docker Desktop을 재시작하세요.
-- 회사/학교 장비에서는 가상화, 관리자 권한, 보안 정책 때문에 Docker Desktop 실행이 제한될 수 있습니다.
+- Check that Docker Desktop app is running.
+- If `docker ps` fails, restart Docker Desktop.
+- On corporate/school devices, virtualization, admin rights, or security policies may restrict Docker Desktop.
 
-### Local Atlas 초기 구동이 실패합니다
+### Local Atlas initial setup fails
 
-- 먼저 `docker ps`가 성공하는지 확인하세요.
-- Atlas CLI가 설치되어 있는지 `atlas --version`으로 확인하세요.
-- 기존 인스턴스가 있다면 `atlas local setup local-rag` 대신 `atlas local start local-rag`를 사용하세요.
+- First check if `docker ps` succeeds.
+- Check Atlas CLI is installed with `atlas --version`.
+- If an existing instance exists, use `atlas local start local-rag` instead of `atlas local setup local-rag`.
 
-### `voyageai/voyage-4-nano` 다운로드가 실패합니다
+### `voyageai/voyage-4-nano` download fails
 
-- HuggingFace 접속이 가능한 네트워크인지 확인하세요.
-- 회사/학교 네트워크에서 차단될 수 있으므로 행사 전에 다른 네트워크에서 모델 캐시 명령을 실행해 두세요.
-- 자세한 준비 절차는 [Session 2 로컬 RAG 사전 준비 가이드](./12-session-2-rag-setup.md)를 확인하세요.
+- Check network connection and HuggingFace access policies.
+- Corporate/school networks may block HuggingFace, so run the model cache command on a different network before the event.
+- For detailed preparation, see [Session 2 Local RAG Prerequisites Guide](./12-session-2-rag-setup.md).
 
-### `gemma4:latest`를 써도 되나요?
+### Can I use `gemma4:latest`?
 
-가능은 하지만 행사 준비용으로는 권장하지 않습니다. `latest`가 나중에 다른 모델로 바뀔 수 있으므로 `gemma4:e4b`, `gemma4:e2b`처럼 명시적 태그를 사용하세요.
+It's possible but not recommended for event preparation. `latest` may map to a different model in the future, so use explicit tags like `gemma4:e4b` or `gemma4:e2b`.
 
-다만 `ollama list`에 `gemma4:latest`만 있고 `gemma4:e4b`가 없다면 생성 코드의 모델 존재 확인에서 실패할 수 있습니다. 권장 해결은 `ollama pull gemma4:e4b`를 한 번 더 실행하는 것입니다. 바로 진행해야 하면 `.env`에서 `OLLAMA_MODEL=gemma4:latest`, `ADK_OLLAMA_MODEL=gemma4:latest`로 바꿔 현재 로컬에 있는 태그를 그대로 사용하세요.
+However, if only `gemma4:latest` appears in `ollama list` and `gemma4:e4b` is missing, generated code's model verification may fail. The recommended fix is to run `ollama pull gemma4:e4b` once more. If you need to proceed immediately, change `.env` to `OLLAMA_MODEL=gemma4:latest` and `ADK_OLLAMA_MODEL=gemma4:latest` to use the tag currently available locally.
 
-### Google Antigravity 로그인이 안 됩니다
+### Google Antigravity login doesn't work
 
-- Antigravity 2.0, Antigravity IDE, Antigravity CLI 모두 Google 로그인 흐름을 사용합니다.
-- 회사/학교 계정이나 관리형 장비에서는 계정 정책, 설치 정책, 스크립트 실행 정책 때문에 막힐 수 있습니다.
-- 행사 전에 사용할 계정으로 앱 실행, 첫 설정, 또는 `agy` 첫 실행까지 확인하세요.
-- 설치가 막히면 기존 VS Code 같은 코드 편집기를 준비해도 됩니다.
+- Antigravity 2.0, Antigravity IDE, and Antigravity CLI all use Google login flow.
+- Corporate/school accounts or managed devices may be blocked by account policies, installation policies, or script execution policies.
+- Before the event, verify app launch, first setup, or first `agy` run with the account you'll use.
+- If installation is blocked, prepare an existing code editor like VS Code.
 
-### Antigravity CLI 설치나 실행이 안 됩니다
+### Antigravity CLI installation or execution fails
 
-- `agy --version`이 실패하면 터미널을 새로 열고 다시 확인하세요.
-- 설치 직후라면 셸 경로가 아직 반영되지 않았을 수 있습니다. macOS/Linux에서는 터미널을 새로 열거나 `exec $SHELL -l` 후 다시 확인하세요.
-- 회사/학교 장비에서는 공식 설치 스크립트 실행이 차단될 수 있습니다.
-- 첫 실행에서 브라우저 로그인이 열리지 않으면 CLI가 출력한 인증 URL을 직접 브라우저에 붙여넣어 진행하세요.
-- Gemini CLI를 쓰던 개인 계정은 2026년 6월 18일 전환 일정을 확인하고 Antigravity CLI 설치와 로그인을 미리 끝내세요.
-- CLI가 꼭 필요한 실습은 아니므로 막히면 Antigravity IDE, VS Code, AI Studio용 프롬프트 흐름으로 진행해도 됩니다.
+- If `agy --version` fails, open a new terminal and try again.
+- Right after installation, the shell path may not be reflected yet. On macOS/Linux, open a new terminal or run `exec $SHELL -l` then try again.
+- On corporate/school devices, the official install script may be blocked.
+- If browser login doesn't open on first run, manually paste the auth URL output by CLI into a browser.
+- Personal accounts using Gemini CLI should confirm the June 18, 2026 transition timeline and complete Antigravity CLI installation and login beforehand.
+- CLI is not required for any lab — if blocked, proceed with Antigravity IDE, VS Code, or AI Studio prompt flow.
 
-### Antigravity workflow가 보이지 않습니다
+### Antigravity workflow not visible
 
-- 저장소 루트가 아니라 하위 폴더를 연 상태인지 확인하세요.
-- Antigravity 2.0에서는 Project에 저장소 루트 폴더가 추가되어 있는지 확인하세요.
-- Agent 패널의 Customizations를 열고 Rules, Workflows, Skills를 확인하세요.
-- 자동 인식이 안 되면 `.agents/workflows/`의 Markdown 내용을 프로젝트 또는 Workspace workflow로 직접 추가하세요.
-- Antigravity CLI(`agy`)에서는 프로젝트 workflow가 slash command로 자동 등록되지 않을 수 있습니다. 이 경우 `@.agents/workflows/session-1-01-ollama-server-api.md`처럼 파일을 직접 참조해서 실행하세요.
-- 자세한 설정 위치는 [Google Antigravity 2.0 및 CLI 준비 가이드](./07-google-antigravity.md)를 확인하세요.
+- Check if you opened a subfolder rather than the repository root.
+- In Antigravity 2.0, verify the repository root folder is added to the Project.
+- Open the Customizations panel in the Agent panel and check Rules, Workflows, Skills.
+- If not auto-recognized, manually add the Markdown content from `.agents/workflows/` as project or Workspace workflows.
+- In Antigravity CLI (`agy`), project workflows may not auto-register as slash commands. Reference the file directly like `@.agents/workflows/session-1-01-ollama-server-api.md`.
+- For detailed settings, see [Google Antigravity 2.0 and CLI Preparation Guide](./07-google-antigravity.md).

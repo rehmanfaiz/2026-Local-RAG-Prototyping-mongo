@@ -18,12 +18,12 @@ from typing import Any
 DEFAULT_HOST = "http://localhost:11434"
 DEFAULT_MODEL = "gemma4:e4b"
 DEFAULT_PROMPT = (
-    "MongoDB 초보자에게 벡터 검색과 생성형 AI를 함께 쓰는 예시를 "
-    "3단계로 설명해 주세요."
+    "Explain to a MongoDB beginner how to use vector search "
+    "with generative AI in 3 steps."
 )
 DEFAULT_SYSTEM = (
     "You are a concise workshop assistant. "
-    "Answer in Korean and prefer numbered steps."
+    "Answer in English and prefer numbered steps."
 )
 
 
@@ -109,9 +109,9 @@ def ensure_server_and_model(host: str, model: str) -> None:
         data = request_json("GET", f"{host.rstrip('/')}/api/tags")
     except Exception as exc:
         print(
-            f"Ollama 서버에 연결할 수 없습니다: {host}\n"
-            "Ollama 앱을 실행하거나 별도 터미널에서 'ollama serve'를 실행해 주세요.\n"
-            f"원인: {exc}",
+            f"Cannot connect to the Ollama server: {host}\n"
+            "Run the Ollama app or execute 'ollama serve' in a separate terminal.\n"
+            f"Cause: {exc}",
             file=sys.stderr,
         )
         raise SystemExit(2) from exc
@@ -122,15 +122,15 @@ def ensure_server_and_model(host: str, model: str) -> None:
         latest_hint = ""
         if model == DEFAULT_MODEL and "gemma4:latest" in model_names:
             latest_hint = (
-                "\n참고: 현재 'gemma4:latest'만 보이면 같은 모델 계열이어도 "
-                "Ollama API에서는 태그명이 달라 별도 모델로 취급합니다.\n"
-                "권장: ollama pull gemma4:e4b\n"
-                "바로 진행: .env에서 OLLAMA_MODEL=gemma4:latest 로 변경"
+                "\nNote: Even if 'gemma4:latest' is present, the Ollama API treats "
+                "different tag strings as separate models even for the same model family.\n"
+                "Recommended: ollama pull gemma4:e4b\n"
+                "Quick fix: set OLLAMA_MODEL=gemma4:latest in .env"
             )
         print(
-            f"Ollama 서버에는 연결됐지만 {model!r} 모델이 없습니다.\n"
-            f"현재 사용 가능한 모델: {available}\n"
-            f"인터넷이 되는 곳에서 먼저 실행하세요: ollama pull {model}"
+            f"Connected to the Ollama server but model {model!r} was not found.\n"
+            f"Currently available models: {available}\n"
+            f"Run this where internet is available: ollama pull {model}"
             f"{latest_hint}",
             file=sys.stderr,
         )
@@ -256,7 +256,7 @@ def main() -> int:
         else:
             answer = call_ollama_chat(args)
     except Exception as exc:
-        print(f"Ollama API 호출에 실패했습니다: {exc}", file=sys.stderr)
+        print(f"Ollama API call failed: {exc}", file=sys.stderr)
         return 1
 
     if args.no_stream:

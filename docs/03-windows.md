@@ -1,83 +1,83 @@
-# Windows 설치 가이드
+# Windows Installation Guide
 
-[메인 안내로 돌아가기](../README.md)
+[Back to main guide](../README.md)
 
-## 대상
+## Target
 
-- Windows 10 22H2 이상
-- PowerShell 사용 권장
-- NVIDIA 또는 AMD GPU가 있으면 최신 드라이버 설치 권장
+- Windows 10 22H2 or later
+- PowerShell recommended
+- If you have an NVIDIA or AMD GPU, install the latest drivers
 
-## 1. Python + uv 준비
+## 1. Python + uv Setup
 
-Python 핸즈온 실습을 진행할 경우 먼저 [Python + uv 설치 가이드](./09-python-uv-setup.md)를 완료하세요.
+If you're doing the Python hands-on, first complete the [Python + uv Installation Guide](./09-python-uv-setup.md).
 
-완료 기준:
+Completion criteria:
 
-- PowerShell에서 `uv --version` 성공
-- PowerShell에서 `uv run python --version` 성공
+- `uv --version` succeeds in PowerShell
+- `uv run python --version` succeeds in PowerShell
 
-## 2. Ollama 설치
+## 2. Ollama Installation
 
-방법 A: 공식 설치 프로그램
+Method A: Official Installer
 
-1. https://ollama.com/download/windows로 이동합니다.
-2. `OllamaSetup.exe`를 다운로드합니다.
-3. 설치 프로그램을 실행합니다.
-4. 설치 후 PowerShell을 새로 엽니다.
+1. Go to https://ollama.com/download/windows.
+2. Download `OllamaSetup.exe`.
+3. Run the installer.
+4. Open a new PowerShell window after installation.
 
-방법 B: PowerShell 설치 명령
+Method B: PowerShell install command
 
 ```powershell
 irm https://ollama.com/install.ps1 | iex
 ```
 
-회사/학교 장비에서는 보안 정책 때문에 스크립트 실행이 막힐 수 있습니다. 이 경우 방법 A의 설치 프로그램을 사용하세요.
+On corporate/school devices, script execution may be blocked by security policies. In that case, use Method A's installer.
 
-## 3. 설치 확인
+## 3. Verify Installation
 
-PowerShell에서 실행합니다.
+Run in PowerShell:
 
 ```powershell
 ollama --version
 ```
 
-버전이 출력되면 설치된 상태입니다. 명령을 찾을 수 없다는 메시지가 나오면 PowerShell 창을 닫고 새로 열어 다시 실행하세요.
+If a version number is displayed, installation is complete. If you get a "command not found" message, close PowerShell and open a new window, then try again.
 
-## 4. Gemma 4 모델 다운로드
+## 4. Download Gemma 4 Model
 
-기본 준비:
+Default preparation:
 
 ```powershell
 ollama pull gemma4:e4b
 ```
 
-8GB 메모리 장비:
+8GB memory devices:
 
 ```powershell
 ollama pull gemma4:e2b
 ```
 
-32GB 이상에서 큰 모델을 실험할 경우:
+For experimenting with larger models on 32GB+:
 
 ```powershell
 ollama pull gemma4:26b
 ```
 
-## 5. 실행 테스트
+## 5. Run Test
 
 ```powershell
 ollama run gemma4:e4b
 ```
 
-프롬프트가 열리면 다음 문장을 입력합니다.
+When the prompt opens, enter the following:
 
 ```text
-Bwai Mongo 행사 준비 테스트입니다. Ollama가 무엇인지 한 문장으로 설명해 주세요.
+This is a setup test. Please explain what Ollama is in one sentence.
 ```
 
-종료하려면 `/bye`를 입력하거나 `Ctrl + D`를 누릅니다.
+To exit, type `/bye` or press `Ctrl + D`.
 
-## 6. 다음 단계
+## 6. Next Steps
 
-설치와 실행 테스트가 끝나면 [Ollama 서버 및 API 테스트](./06-server-api-test.md)로 넘어가세요.
+Once installation and run testing are complete, proceed to [Ollama Server and API Testing](./06-server-api-test.md).

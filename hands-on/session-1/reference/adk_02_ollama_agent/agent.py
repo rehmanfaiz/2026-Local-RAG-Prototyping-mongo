@@ -87,12 +87,12 @@ def format_ollama_error(model: str, exc: Exception) -> str:
     hint = ""
     if "404" in detail or "not found" in detail.lower():
         hint = (
-            f"\n모델 태그를 확인하세요. `{model}`이 없다면 "
-            f"`ollama pull {model}`을 실행하거나, `.env`에 "
-            "`ADK_OLLAMA_MODEL=gemma4:latest`처럼 현재 가진 태그를 설정하세요."
+            f"\nCheck the model tag. If `{model}` is not available, "
+            f"run `ollama pull {model}` or set "
+            "`ADK_OLLAMA_MODEL=gemma4:latest` (or whatever tag you have) in `.env`."
         )
 
-    return f"Ollama API 호출에 실패했습니다: {detail}{hint}"
+    return f"Ollama API call failed: {detail}{hint}"
 
 
 def content_to_text(content: types.Content | str | None) -> str:
@@ -228,6 +228,6 @@ root_agent = LlmAgent(
     name="adk_ollama_gemma4_agent",
     instruction=(
         "You are a local Gemma 4 workshop assistant. "
-        "Answer in Korean, prefer numbered steps, and keep the explanation practical."
+        "Answer in English, prefer numbered steps, and keep the explanation practical."
     ),
 )

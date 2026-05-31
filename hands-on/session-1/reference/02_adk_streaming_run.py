@@ -2,7 +2,7 @@
 
 Usage:
     cd hands-on/session-1/reference
-    uv run python 02_adk_streaming_run.py "MongoDB 벡터 검색을 3단계로 설명해 줘."
+    uv run python 02_adk_streaming_run.py "Explain MongoDB vector search in 3 steps."
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from google.adk.runners import InMemoryRunner
 from google.genai import types
 
 
-DEFAULT_PROMPT = "MongoDB 벡터 검색을 로컬 Gemma 4와 함께 쓰는 흐름을 3단계로 설명해 줘."
+DEFAULT_PROMPT = "Explain the flow of using MongoDB vector search with local Gemma 4 in 3 steps."
 USER_ID = "local-user"
 
 

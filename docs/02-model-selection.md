@@ -1,65 +1,65 @@
-# 내 컴퓨터에 맞는 Gemma 4 모델 선택
+# Choosing the Right Gemma 4 Model for Your Computer
 
-[메인 안내로 돌아가기](../README.md)
+[Back to main guide](../README.md)
 
-## 준비 요약
+## Summary
 
-이번 행사 기본 모델은 `gemma4:e4b`입니다. 8GB 메모리 장비만 `gemma4:e2b`를 대체 모델로 준비하세요. 행사장에서 처음 다운로드하지 않도록 본인 장비에 맞는 모델을 미리 받아 두는 것이 중요합니다.
+The default model for this event is `gemma4:e4b`. Only prepare `gemma4:e2b` as an alternative on 8GB memory devices. It's important to download the appropriate model for your device before the event — do not download it for the first time at the venue.
 
-| 장비 | 기본 추천 | 추가 선택 | 비고 |
+| Device | Default Recommendation | Additional Option | Notes |
 | --- | --- | --- | --- |
-| Windows 8GB | `gemma4:e2b` | 없음 | 매우 느릴 수 있습니다. 가능하면 16GB 이상을 권장 |
-| Windows 16GB | `gemma4:e4b` | 없음 | 기본 권장 |
-| Windows 32GB 이상 | `gemma4:e4b` | `gemma4:26b` | GPU/VRAM도 함께 확인 |
-| Apple Silicon Mac 8GB | `gemma4:e2b` | 없음 | 브라우저 탭과 무거운 앱을 줄이세요 |
-| Apple Silicon Mac 16GB | `gemma4:e4b` | 없음 | 기본 권장 |
-| Apple Silicon Mac 32GB 이상 | `gemma4:e4b` | `gemma4:26b` 또는 `gemma4:31b` | 큰 모델은 행사 전 반드시 테스트 |
-| Intel Mac 8GB | `gemma4:e2b` | 없음 | Ollama 기준 CPU 전용이라 많이 느릴 수 있습니다 |
-| Intel Mac 16GB 이상 | `gemma4:e4b` | 없음 | CPU 전용이라 응답이 늦을 수 있습니다 |
+| Windows 8GB | `gemma4:e2b` | None | May be very slow. 16GB+ recommended if possible |
+| Windows 16GB | `gemma4:e4b` | None | Default recommendation |
+| Windows 32GB+ | `gemma4:e4b` | `gemma4:26b` | Also check GPU/VRAM |
+| Apple Silicon Mac 8GB | `gemma4:e2b` | None | Reduce browser tabs and heavy apps |
+| Apple Silicon Mac 16GB | `gemma4:e4b` | None | Default recommendation |
+| Apple Silicon Mac 32GB+ | `gemma4:e4b` | `gemma4:26b` or `gemma4:31b` | Must test larger models before the event |
+| Intel Mac 8GB | `gemma4:e2b` | None | CPU-only per Ollama — may be very slow |
+| Intel Mac 16GB+ | `gemma4:e4b` | None | CPU-only — responses may be slow |
 
-## 모델별 준비 기준
+## Per-Model Preparation Guide
 
 ### `gemma4:e2b`
 
-8GB 메모리 장비용 대체 모델입니다.
+Alternative model for 8GB memory devices.
 
-- 8GB 장비
-- 큰 모델 다운로드가 부담되는 경우
+- 8GB devices
+- When downloading large models is a concern
 
 ### `gemma4:e4b`
 
-이번 행사 기본 권장 모델입니다.
+Default recommended model for this event.
 
-- Windows 16GB 이상
-- Apple Silicon Mac 16GB 이상
-- Intel Mac 16GB 이상
-- E2B보다 조금 더 나은 답변 품질을 기대하는 경우
+- Windows 16GB+
+- Apple Silicon Mac 16GB+
+- Intel Mac 16GB+
+- When you want slightly better answer quality than E2B
 
 ### `gemma4:26b`
 
-32GB 이상 장비에서 실험할 수 있는 큰 모델입니다.
+Larger model for experimentation on 32GB+ devices.
 
-- 충분한 메모리와 디스크 여유가 있는 경우
-- 큰 모델을 행사 전에 이미 테스트할 수 있는 경우
-- 성능과 품질을 더 확인하고 싶은 경우
+- When you have sufficient memory and disk space
+- When you can test the larger model before the event
+- When you want to explore better performance and quality
 
 ### `gemma4:31b`
 
-36GB 이상 장비에서 품질 우선으로 시도할 수 있는 모델입니다.
+Quality-priority model for 36GB+ devices.
 
-- 일반적인 기본 준비용으로는 권장하지 않습니다.
-- 다운로드와 실행 테스트를 행사 전에 반드시 끝내야 합니다.
+- Not recommended for general preparation.
+- Must complete download and testing before the event.
 
-## 모델 선택 시 주의
+## Model Selection Notes
 
-- 행사 당일에 큰 모델을 처음 다운로드하지 마세요.
-- 8GB 장비는 작은 모델에서도 속도가 많이 느릴 수 있습니다.
-- Intel Mac은 Ollama 공식 macOS 지원 기준에서 CPU 전용입니다. Mac에 GPU가 없다는 뜻은 아니지만, Ollama에서는 GPU 가속을 기대하지 않는 편이 맞습니다.
-- Windows에서 전용 GPU가 있어도 VRAM이 부족하면 큰 모델 실행이 느리거나 실패할 수 있습니다.
-- `gemma4:latest` 대신 명시적인 태그를 사용하세요.
+- Do not download large models for the first time at the event venue.
+- 8GB devices may be very slow even with smaller models.
+- Intel Mac is CPU-only per Ollama's official macOS support. This doesn't mean the Mac has no GPU, but you should not expect GPU acceleration from Ollama.
+- On Windows, even with a dedicated GPU, large model execution may be slow or fail if VRAM is insufficient.
+- Use explicit tags instead of `gemma4:latest`.
 
-## 다음에 볼 문서
+## Next Documents
 
-- [Windows 설치 가이드](./03-windows.md)
-- [macOS Apple Silicon 설치 가이드](./04-macos-apple-silicon.md)
-- [macOS Intel Mac 설치 가이드](./05-macos-intel.md)
+- [Windows Installation Guide](./03-windows.md)
+- [macOS Apple Silicon Installation Guide](./04-macos-apple-silicon.md)
+- [macOS Intel Mac Installation Guide](./05-macos-intel.md)

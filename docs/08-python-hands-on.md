@@ -1,88 +1,88 @@
-# Gemma 4 Python 핸즈온 생성 프롬프트
+# Gemma 4 Python Hands-on Generation Prompts
 
-[메인 안내로 돌아가기](../README.md)
+[Back to main guide](../README.md)
 
-60분 실습용 Python 핸즈온 생성 프롬프트는 [`hands-on/session-1`](../hands-on/session-1)에 있습니다.
+The 60-minute Python hands-on generation prompts are in [`hands-on/session-1`](../hands-on/session-1).
 
-## 실습 흐름
+## Lab Flow
 
-| 순서 | 파일 | 내용 |
+| Order | File | Content |
 | --- | --- | --- |
-| 1 | [`.agents/rules/rules.md`](../.agents/rules/rules.md) | Antigravity 공통 rule |
-| 2 | [`.agents/rules/session-1-common-rules.md`](../.agents/rules/session-1-common-rules.md) | 수동 설정용 공통 rule 사본 |
-| 3 | [`.agents/workflows/session-1-01-ollama-server-api.md`](../.agents/workflows/session-1-01-ollama-server-api.md) | Ollama 서버 API 예제 생성 workflow |
-| 4 | [`.agents/workflows/session-1-02-adk-ollama.md`](../.agents/workflows/session-1-02-adk-ollama.md) | ADK Ollama agent 생성 workflow |
-| 5 | [`.agents/skills/gemma4-python-hands-on/SKILL.md`](../.agents/skills/gemma4-python-hands-on/SKILL.md) | Session 1 Python 핸즈온 skill |
-| 6 | [`prompts/01-ollama-server-api-system-prompt.md`](../hands-on/session-1/prompts/01-ollama-server-api-system-prompt.md) | AI Studio용 Ollama 서버 API 시스템 프롬프트 |
-| 7 | [`prompts/02-adk-ollama-system-prompt.md`](../hands-on/session-1/prompts/02-adk-ollama-system-prompt.md) | AI Studio용 ADK Ollama 시스템 프롬프트 |
-| 8 | [`work/pyproject.toml`](../hands-on/session-1/work/pyproject.toml) | 실습용 uv 프로젝트 설정 |
-| 9 | [`reference/`](../hands-on/session-1/reference) | 참고 구현 |
+| 1 | [`.agents/rules/rules.md`](../.agents/rules/rules.md) | Antigravity common rule |
+| 2 | [`.agents/rules/session-1-common-rules.md`](../.agents/rules/session-1-common-rules.md) | Common rule copy for manual configuration |
+| 3 | [`.agents/workflows/session-1-01-ollama-server-api.md`](../.agents/workflows/session-1-01-ollama-server-api.md) | Ollama server API example generation workflow |
+| 4 | [`.agents/workflows/session-1-02-adk-ollama.md`](../.agents/workflows/session-1-02-adk-ollama.md) | ADK Ollama agent generation workflow |
+| 5 | [`.agents/skills/gemma4-python-hands-on/SKILL.md`](../.agents/skills/gemma4-python-hands-on/SKILL.md) | Session 1 Python hands-on skill |
+| 6 | [`prompts/01-ollama-server-api-system-prompt.md`](../hands-on/session-1/prompts/01-ollama-server-api-system-prompt.md) | Ollama server API system prompt for AI Studio |
+| 7 | [`prompts/02-adk-ollama-system-prompt.md`](../hands-on/session-1/prompts/02-adk-ollama-system-prompt.md) | ADK Ollama system prompt for AI Studio |
+| 8 | [`work/pyproject.toml`](../hands-on/session-1/work/pyproject.toml) | Lab uv project configuration |
+| 9 | [`reference/`](../hands-on/session-1/reference) | Reference implementation |
 
-## Antigravity에서 실행
+## Running in Antigravity
 
-Antigravity를 사용할 경우 이 저장소 루트를 열거나 Antigravity 2.0 Project에 추가하고, Agent 패널의 Customizations에서 rules, workflows, skills가 보이는지 확인합니다. 설정 위치와 수동 추가 방법은 [Google Antigravity 2.0 및 CLI 준비 가이드](./07-google-antigravity.md)에 정리되어 있습니다.
+If using Antigravity, open this repository root or add it to an Antigravity 2.0 Project, and verify that rules, workflows, and skills appear in the Agent panel's Customizations. See [Google Antigravity 2.0 and CLI Preparation Guide](./07-google-antigravity.md) for settings location and manual addition methods.
 
-### Skills 활용 방식
+### Skills Usage
 
-이 핸즈온에서 workflow는 코드 생성 절차를 담당하고, skill은 Agent가 Session 1 Python 실습의 배경 지식과 검토 기준을 참고하게 하는 역할입니다. Antigravity 2.0 또는 IDE에서는 workflow가 `/session-1-01-ollama-server-api`처럼 보일 수 있고, Antigravity CLI에서는 workflow 파일을 직접 참조해서 실행합니다.
+In this hands-on, workflows handle code generation procedures, while skills allow the Agent to reference background knowledge and review criteria for Session 1 Python labs. In Antigravity 2.0 or IDE, workflows may appear as `/session-1-01-ollama-server-api`, and in Antigravity CLI, you reference workflow files directly.
 
-저장소 skill 위치:
+Repository skill location:
 
 ```text
 .agents/skills/gemma4-python-hands-on/SKILL.md
 ```
 
-Agent가 자동으로 skill을 참고하지 않는 것처럼 보이면 요청에 skill 이름을 직접 넣어 주세요.
+If the Agent doesn't seem to reference the skill automatically, include the skill name directly in your request:
 
 ```text
-gemma4-python-hands-on skill을 참고해서 Session 1 규칙에 맞게 코드를 생성해 줘.
+Generate code following Session 1 rules, referencing the gemma4-python-hands-on skill.
 ```
 
-생성 이후 검토나 문제 해결에도 같은 skill을 사용할 수 있습니다.
+The same skill can be used for review or troubleshooting after generation:
 
 ```text
-gemma4-python-hands-on skill 기준으로 hands-on/session-1/work/01_ollama_server_api.py를 검토하고 필요한 부분만 고쳐 줘.
+Review hands-on/session-1/work/01_ollama_server_api.py against the gemma4-python-hands-on skill criteria and fix only what's needed.
 ```
 
-Antigravity 2.0 또는 IDE에서 workflow slash command가 보이면 다음처럼 실행합니다.
+In Antigravity 2.0 or IDE, if workflow slash commands are visible:
 
 ```text
 /session-1-01-ollama-server-api
 /session-1-02-adk-ollama
 ```
 
-Antigravity CLI(`agy`)에서 `No matches`가 나오면 다음처럼 workflow 파일을 직접 참조합니다.
+In Antigravity CLI (`agy`), if you get `No matches`:
 
 ```text
 @.agents/workflows/session-1-01-ollama-server-api.md
-이 workflow 파일의 지시를 그대로 실행해 줘. 추가 질문하지 말고 시작해.
+Execute the instructions in this workflow file exactly as written. Start without asking additional questions.
 ```
 
 ```text
 @.agents/workflows/session-1-02-adk-ollama.md
-이 workflow 파일의 지시를 그대로 실행해 줘. 추가 질문하지 말고 시작해.
+Execute the instructions in this workflow file exactly as written. Start without asking additional questions.
 ```
 
-Workflow가 자동으로 보이지 않으면 `.agents/workflows/`의 Markdown 파일 내용을 프로젝트 또는 Workspace workflow로 직접 추가하세요. Antigravity를 쓰지 않는 경우에는 `hands-on/session-1/prompts/`의 시스템 프롬프트를 AI Studio 등에 붙여넣어 같은 실습 코드를 만들 수 있습니다.
+If Workflows are not visible automatically, add the Markdown content from `.agents/workflows/` as project or Workspace workflows. If not using Antigravity, you can paste the system prompts from `hands-on/session-1/prompts/` into AI Studio to generate the same lab code.
 
-## 가장 짧은 준비와 실행 명령
+## Quickest Setup and Run Commands
 
-`uv`가 설치되어 있지 않다면 먼저 [Python + uv 설치 가이드](./09-python-uv-setup.md)를 확인하세요.
+If `uv` is not installed, first check the [Python + uv Installation Guide](./09-python-uv-setup.md).
 
-`work/`에는 실습용 `pyproject.toml`이 이미 들어 있습니다. 패키지를 미리 설치하려면 다음만 실행합니다.
+`work/` already contains the lab `pyproject.toml`. To pre-install packages, just run:
 
 ```bash
 cd hands-on/session-1/work
 uv sync
 ```
 
-각 Antigravity workflow 또는 AI Studio용 시스템 프롬프트로 코드 생성 후 실행합니다.
+After generating code via Antigravity workflow or AI Studio system prompt, run it.
 
-Ollama 서버 설정은 생성된 `.env.example`을 `.env`로 복사해 확인하는 방식을 권장합니다.
+For Ollama server settings, we recommend copying the generated `.env.example` to `.env` and verifying.
 
-01 Ollama 서버 API 예제는 기본적으로 streaming으로 응답을 출력하게 생성합니다. 응답을 한 번에 받고 싶으면 `--no-stream` 옵션을 사용합니다.
+The 01 Ollama server API example generates streaming output by default. Use `--no-stream` to receive the response all at once.
 
-01 Ollama 서버 API:
+01 Ollama Server API:
 
 ```bash
 ollama pull gemma4:e4b
@@ -97,10 +97,10 @@ export OLLAMA_API_BASE=http://localhost:11434
 uv run adk run adk_02_ollama_agent
 ```
 
-02 ADK Ollama 예제는 `httpx`로 Ollama `/api/chat`을 직접 호출하는 작은 ADK custom model adapter를 사용합니다. ADK SSE 스트리밍을 터미널에서 확인하려면 생성된 실행 스크립트를 사용합니다.
+The 02 ADK Ollama example uses a small ADK custom model adapter that calls Ollama `/api/chat` directly with `httpx`. To see ADK SSE streaming in the terminal, use the generated run script:
 
 ```bash
-uv run python 02_adk_streaming_run.py "MongoDB 벡터 검색을 3단계로 설명해 줘."
+uv run python 02_adk_streaming_run.py "Explain MongoDB vector search in 3 steps."
 ```
 
-자세한 진행 순서와 옵션은 [`hands-on/session-1/README.md`](../hands-on/session-1/README.md)를 확인하세요.
+For detailed procedures and options, see [`hands-on/session-1/README.md`](../hands-on/session-1/README.md).
