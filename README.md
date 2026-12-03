@@ -4,7 +4,6 @@ This community event, co-hosted by MongoDB User Group (MUG) Seoul and Google Dev
 
 This is a hands-on session for developers who want to quickly prototype a RAG system in a local environment before moving to cloud deployment. Using Gemma 4, voyage-4-nano embeddings, and MongoDB, we'll build a fully local RAG pipeline from start to finish.
 
-Registration: https://www.meetup.com/mongodb-usergroup-seoul/events/314765122/
 
 Last verified: 2026-05-17
 
