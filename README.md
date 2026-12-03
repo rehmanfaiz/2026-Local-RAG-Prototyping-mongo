@@ -1,4 +1,4 @@
-# [MUG Seoul x GDG Korea] Local RAG Prototyping in a Day
+# Local RAG Prototyping in a Day
 
 This community event, co-hosted by MongoDB User Group (MUG) Seoul and Google Developer Groups (GDG) Korea, is a hands-on session where both ecosystems come together to explore how their technologies connect and complement each other.
 
